@@ -166,7 +166,7 @@ export default function CartDrawer() {
                 className={styles.checkoutBtn}
                 onClick={() => setIsOpen(false)}
               >
-                Proceder al Checkout
+                Ir al pago
               </Link>
             </div>
           </>

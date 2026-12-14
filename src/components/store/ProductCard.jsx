@@ -24,7 +24,16 @@ export default function ProductCard({ product, onAddToCart }) {
         className={styles.imageWrapper} 
       >
         {product.images?.[0] ? (
-          <img src={product.images[0]} alt={product.name} className={styles.image} />
+          <>
+            <div className={styles.imgShimmer} />
+            <img
+              src={product.images[0]}
+              alt={product.name}
+              className={styles.image}
+              loading="lazy"
+              decoding="async"
+            />
+          </>
         ) : (
           <div className={styles.imagePlaceholder}>
             <HiOutlineShoppingCart />

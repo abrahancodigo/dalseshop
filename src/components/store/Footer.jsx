@@ -11,6 +11,7 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 import styles from "./Footer.module.css";
+import Countdowns from "./Countdown";
 
 const SOCIAL_ICONS = {
   facebook: FaFacebookF,
@@ -84,6 +85,8 @@ export default function StoreFooter() {
           </ul>
         </div>
       </div>
+
+      <Countdowns />
 
       <div className={styles.copyright}>
         <div className={`container ${styles.copyrightInner}`}>

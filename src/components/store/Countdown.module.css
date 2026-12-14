@@ -1,0 +1,252 @@
+/* ============================================================
+   Cuentas regresivas navideñas — footer DalseShop
+   Nieve animada + chips con brillo + guirnalda de luces.
+   ============================================================ */
+
+.section {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1.5rem 1rem 1.75rem;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(84, 21, 29, 0.55), transparent 55%),
+    radial-gradient(ellipse at 80% 0%, rgba(84, 21, 29, 0.55), transparent 55%),
+    linear-gradient(180deg, rgba(12, 26, 48, 0.35), transparent 70%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Nieve cayendo ---- */
+.snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: -8%;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  animation-name: flakeFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes flakeFall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(140px) translateX(12px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(300px) translateX(-8px) rotate(360deg);
+  }
+}
+
+/* ---- Título con guirnalda de luces ---- */
+.title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin: 0 0 1rem;
+  color: var(--color-footer-text);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+/* ---- Fila de tarjetas ---- */
+.row {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 240px;
+  padding: 1rem 1.25rem 1.1rem;
+  border-radius: 14px;
+  color: #fff;
+  overflow: hidden;
+}
+
+.card_red {
+  background: linear-gradient(150deg, #b3212b 0%, #7f1420 55%, #5d0d16 100%);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.card_gold {
+  background: linear-gradient(150deg, #8a5a0b 0%, #6b430a 55%, #4d2f06 100%);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.cardDone {
+  opacity: 0.85;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.emoji {
+  font-size: 1.35rem;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+  animation: sway 3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- Dígitos ---- */
+.digits {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  padding: 0.4rem 0.3rem;
+  border-radius: 10px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 0 10px rgba(255, 255, 255, 0.08);
+  animation: chipPop 0.35s ease;
+}
+
+@keyframes chipPop {
+  0% { transform: scale(1.18); filter: brightness(1.5); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+.sep {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.8;
+  opacity: 0.65;
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.15; }
+}
+
+.unitLabel {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* ---- Mensajes ---- */
+.msg {
+  margin: 0;
+  max-width: 320px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.5;
+  opacity: 0.9;
+  text-align: center;
+}
+
+.doneMsg {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: center;
+  animation: celebrate 1.2s ease-in-out infinite;
+}
+
+@keyframes celebrate {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* ---- Móvil ---- */
+@media (max-width: 480px) {
+  .section {
+    padding: 1rem 0.5rem 1.25rem;
+  }
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .card {
+    min-width: 0;
+    width: 100%;
+  }
+  .digits {
+    justify-content: center;
+  }
+  .chip {
+    min-width: 36px;
+    font-size: 1.15rem;
+  }
+}
+
+/* Respeta preferencia de menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .flake,
+  .emoji,
+  .sep,
+  .chip,
+  .doneMsg {
+    animation: none;
+  }
+}

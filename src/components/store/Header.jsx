@@ -15,7 +15,7 @@ import {
   HiOutlineUserCircle, 
   HiOutlineChevronDown, 
   HiOutlineArrowRightOnRectangle, 
-  HiOutlineMagnifyingGlass 
+  HiOutlineMagnifyingGlass
 } from "react-icons/hi2";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useBackToClose } from "@/hooks/useBackToClose";

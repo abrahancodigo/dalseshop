@@ -1,0 +1,111 @@
+/* ============================================================
+   Nevado global sutil — overlay fijo, no interactivo.
+   z-index 115: sobre el contenido (header base 50), debajo de
+   tab bar (120), cart drawer (130) y modales (500+).
+
+   El FONDO navideño (.backdrop) NO va dentro del overlay: es un
+   elemento hermano fijo con z-index -1 (ver comentario ahí).
+   ============================================================ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---- Fondo navideño sutil ---- */
+
+/* Backdrop festivo — HERMANO del overlay, no hijo.
+   El .overlay es `position: fixed; z-index: 115`, o sea un stacking
+   context: cualquier hijo suyo (aun con z-index: -1) pinta ENCIMA del
+   contenido de la página. La única forma de que el fondo quede DETRÁS
+   es un elemento aparte, fijo, con z-index -1 en el stacking context
+   de raíz: cubre el canvas blanco y queda debajo de #root.
+
+   Sólo se ve donde el fondo de página es claro: las secciones oscuras
+   (header, hero, footer) son opacas y lo tapan solas. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    /* Tinte cálido navideño, apenas perceptible (rojo/dorado). */
+    radial-gradient(circle 30vmax at 6% 6%, rgba(220, 60, 70, 0.06), transparent 65%),
+    radial-gradient(circle 26vmax at 94% 4%, rgba(212, 160, 60, 0.05), transparent 65%),
+    radial-gradient(circle 34vmax at 50% 95%, rgba(220, 60, 70, 0.05), transparent 68%),
+    /* Glows fríos de marca. */
+    radial-gradient(ellipse 120% 80% at 50% -10%, rgba(108, 92, 231, 0.13), transparent 60%),
+    radial-gradient(ellipse 90% 60% at 100% 15%, rgba(0, 206, 201, 0.10), transparent 60%),
+    radial-gradient(ellipse 90% 60% at 0% 85%, rgba(108, 92, 231, 0.10), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 8% 0%, rgba(160, 200, 255, 0.07), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 92% 0%, rgba(160, 220, 255, 0.06), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 105%, rgba(120, 180, 255, 0.05), transparent 70%),
+    /* Base clara, ya no blanco puro. */
+    linear-gradient(180deg, #F6F4FF 0%, #EEF4FF 45%, #EFFAF8 100%);
+}
+
+/* Cristales fijos que titilan despacio. */
+.bgSparkles {
+  position: absolute;
+  inset: 0;
+}
+
+/* Cristales: color lila frío en vez de blanco puro. Sobre el backdrop
+   claro el blanco se perdía; esto los hace legibles sin subirles la
+   opacidad (la animación sigue siendo sutil). */
+.sparkle {
+  position: absolute;
+  color: #8E86C9;
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+  animation-name: sparkleTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0.06;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 0.16;
+    transform: scale(1.15) rotate(12deg);
+  }
+}
+
+.flake {
+  position: absolute;
+  top: -6vh;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.55);
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--drift, 20px), 112vh, 0) rotate(300deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flake {
+    animation: none;
+    display: none;
+  }
+  .sparkle {
+    animation: none;
+    opacity: 0.08;
+  }
+}

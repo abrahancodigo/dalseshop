@@ -88,14 +88,14 @@
 
 .cartBtn {
   position: relative;
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--color-header-text);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   background: rgba(255, 255, 255, 0.15);
   background: color-mix(in srgb, var(--color-header-text) 15%, transparent);
   border: 1.5px solid var(--color-header-text);
@@ -287,6 +287,7 @@
   justify-content: center;
   gap: 0.45rem;
   background: rgba(108, 92, 231, 0.15);
+  background: linear-gradient(135deg, rgba(108, 92, 231, 0.12), rgba(108, 92, 231, 0.08));
   background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 15%, transparent), color-mix(in srgb, var(--color-primary) 8%, transparent));
   border: 1.5px solid rgba(108, 92, 231, 0.35);
   border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
@@ -547,13 +548,15 @@
   }
 
   .cartBtn {
-    width: 38px;
-    height: 38px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
   }
 
   .menuBtn {
-    width: 38px;
-    height: 38px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.75rem;
   }
 
   .actions {
@@ -562,13 +565,13 @@
 
   .closeBtn {
     display: flex;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     border-radius: 12px;
     align-items: center;
     justify-content: center;
     color: var(--color-header-text);
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     background: rgba(255,255,255,0.08);
     border: none;
     cursor: pointer;
@@ -580,9 +583,6 @@
     transform: rotate(90deg);
   }
 
-  /* ==========================================================
-     Búsqueda en móvil: pantalla completa, como en una app.
-     ========================================================== */
   .searchModalOverlay {
     padding: 0;
     padding-top: env(safe-area-inset-top, 0px);

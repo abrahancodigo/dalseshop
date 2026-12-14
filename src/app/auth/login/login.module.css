@@ -188,7 +188,7 @@
 .particle2 {
   width: 3px;
   height: 3px;
-  background: #fff;
+  background: var(--color-surface-alt);
   top: 25%;
   right: 20%;
   opacity: 0.4;
@@ -228,7 +228,7 @@
 .particle6 {
   width: 2px;
   height: 2px;
-  background: #fff;
+  background: var(--color-surface-alt);
   top: 85%;
   left: 40%;
   opacity: 0.3;

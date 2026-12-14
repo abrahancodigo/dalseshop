@@ -14,7 +14,7 @@
 .layout {
   display: flex;
   min-height: calc(100vh - 80px);
-  background: #F0F2F5;
+  background: var(--color-background);
 }
 
 /* ===== MÓVIL: el alto lo marca el documento, no un 100vh anidado ===== */
@@ -154,7 +154,7 @@
 
 /* ===== TOP TOOLBAR ===== */
 .topBar {
-  background: white;
+  background: var(--color-surface-alt);
   border-bottom: 1px solid #CBD5E1;
   padding: 0.65rem 1.5rem;
   display: flex;
@@ -202,7 +202,7 @@
   background: #F8FAFC;
   border: 1.5px solid #CBD5E1;
   border-radius: 7px;
-  color: #0F172A;
+  color: var(--color-heading);
   font-size: 0.85rem;
   font-weight: 500;
   outline: none;
@@ -211,7 +211,7 @@
 
 .searchInput:focus {
   border-color: #CBD5E1;
-  background: white;
+  background: var(--color-surface-alt);
 }
 
 .searchInput::placeholder {
@@ -223,12 +223,14 @@
   background: #F8FAFC;
   border: 1.5px solid #CBD5E1;
   border-radius: 7px;
-  color: #0F172A;
+  color: var(--color-heading);
   font-size: 0.82rem;
   font-weight: 500;
   outline: none;
   cursor: pointer;
   transition: all 0.15s;
+  -moz-appearance: none;
+  -webkit-appearance: none;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -267,7 +269,7 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.55rem 1.05rem;
-  background: white;
+  background: var(--color-surface-alt);
   border: 1.5px solid #CBD5E1;
   border-radius: 7px;
   color: #475569;
@@ -316,7 +318,7 @@
   background: transparent;
   border: 1.5px solid transparent;
   border-radius: 7px;
-  color: #1E293B;
+  color: var(--color-heading);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -324,8 +326,8 @@
 }
 
 .btnGhost:hover {
-  background: #E2E8F0;
-  color: #0F172A;
+  background: var(--color-border);
+  color: var(--color-heading);
 }
 
 .btnSm {
@@ -347,7 +349,7 @@
 }
 
 .kpiCard {
-  background: white;
+  background: var(--color-surface-alt);
   border: 1px solid #CBD5E1;
   border-radius: 8px;
   padding: 0.85rem 1rem;
@@ -392,14 +394,14 @@
 .kpiValue {
   font-size: 1.5rem;
   font-weight: 800;
-  color: #0F172A;
+  color: var(--color-heading);
   line-height: 1;
   letter-spacing: -0.02em;
 }
 
 .kpiLabel {
   font-size: 0.7rem;
-  color: #1E293B;
+  color: var(--color-heading);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -408,7 +410,7 @@
 
 /* ===== SECTION CARD ===== */
 .sectionCard {
-  background: white;
+  background: var(--color-surface-alt);
   border: 1px solid #CBD5E1;
   border-radius: 8px;
   overflow: hidden;
@@ -427,7 +429,7 @@
 .sectionTitle {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #0F172A;
+  color: var(--color-heading);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -466,7 +468,7 @@
 }
 
 .table th {
-  background: #E2E8F0;
+  background: var(--color-border);
   padding: 0.55rem 0.9rem;
   text-align: left;
   font-size: 0.72rem;
@@ -476,6 +478,8 @@
   letter-spacing: 0.06em;
   border-bottom: 2px solid #CBD5E1;
   white-space: nowrap;
+  -moz-user-select: none;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -484,8 +488,8 @@
 
 .table td {
   padding: 0.6rem 0.9rem;
-  border-bottom: 1px solid #E2E8F0;
-  color: #0F172A;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-heading);
   vertical-align: middle;
 }
 
@@ -497,11 +501,11 @@
 }
 
 .table tbody tr:nth-child(even) {
-  background: #FAFBFC;
+  background: var(--color-surface);
 }
 
 .table tbody tr:hover {
-  background: #EEF2FF;
+  background: var(--color-surface);
 }
 
 .table tbody tr:last-child td {
@@ -511,7 +515,7 @@
 .table tbody tr:focus-visible {
   outline: 2px solid #4F46E5;
   outline-offset: -2px;
-  background: #EEF2FF;
+  background: var(--color-surface);
   z-index: 3;
   position: relative;
 }
@@ -581,7 +585,7 @@
   width: 36px;
   height: 36px;
   border-radius: 6px;
-  background: #E2E8F0;
+  background: var(--color-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -597,7 +601,7 @@
 .prodName {
   font-weight: 600;
   font-size: 0.85rem;
-  color: #0F172A;
+  color: var(--color-heading);
   display: block;
   white-space: nowrap;
   overflow: hidden;
@@ -614,7 +618,7 @@
 
 .cellSku code {
   font-size: 0.73rem;
-  background: #E2E8F0;
+  background: var(--color-border);
   padding: 0.18rem 0.5rem;
   border-radius: 4px;
   color: #475569;
@@ -625,7 +629,7 @@
 
 .cellCategory {
   font-size: 0.78rem;
-  background: #E2E8F0;
+  background: var(--color-border);
   padding: 0.18rem 0.55rem;
   border-radius: 4px;
   color: #475569;
@@ -637,13 +641,13 @@
 .cellPrice {
   font-weight: 700;
   font-size: 0.88rem;
-  color: #0F172A;
+  color: var(--color-heading);
   font-variant-numeric: tabular-nums;
 }
 
 .cellValue {
   font-size: 0.85rem;
-  color: #1E293B;
+  color: var(--color-heading);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -693,20 +697,20 @@
   width: 26px;
   height: 26px;
   border: 1px solid #CBD5E1;
-  background: white;
+  background: var(--color-surface-alt);
   border-radius: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #1E293B;
+  color: var(--color-heading);
   font-size: 0.72rem;
   transition: all 0.1s;
   flex-shrink: 0;
 }
 
 .qtyBtn:hover {
-  background: #EEF2FF;
+  background: var(--color-surface);
   border-color: #4F46E5;
   color: #4F46E5;
 }
@@ -721,7 +725,7 @@
   font-weight: 600;
   outline: none;
   background: #F8FAFC;
-  color: #0F172A;
+  color: var(--color-heading);
   transition: all 0.1s;
   font-variant-numeric: tabular-nums;
 }
@@ -729,7 +733,7 @@
 .inlineStockInput:focus {
   border-color: #4F46E5;
   box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12);
-  background: white;
+  background: var(--color-surface-alt);
 }
 
 /* ===== ACTION BUTTONS (Table row) ===== */
@@ -737,7 +741,7 @@
   width: 36px;
   height: 36px;
   border: 1.5px solid #CBD5E1;
-  background: white;
+  background: var(--color-surface-alt);
   border-radius: 7px;
   display: inline-flex;
   align-items: center;
@@ -748,7 +752,7 @@
 }
 
 .actionBtnEdit { color: #4F46E5; }
-.actionBtnEdit:hover { background: #EEF2FF; border-color: #4F46E5; }
+.actionBtnEdit:hover { background: var(--color-surface); border-color: #4F46E5; }
 
 .actionBtnDel { color: #DC2626; }
 .actionBtnDel:hover { background: #FEF2F2; border-color: #DC2626; }
@@ -812,13 +816,13 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.75rem 0.4rem;
-  background: white;
+  background: var(--color-surface-alt);
   border: 1.5px solid #CBD5E1;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.15s;
   font-family: inherit;
-  color: #0F172A;
+  color: var(--color-heading);
 }
 
 .movTypeCard:hover {
@@ -828,10 +832,10 @@
 }
 
 .movTypeIcon { font-size: 1.15rem; margin-bottom: 0.05rem; }
-.movTypeCount { font-size: 1.25rem; font-weight: 800; color: #0F172A; }
+.movTypeCount { font-size: 1.25rem; font-weight: 800; color: var(--color-heading); }
 .movTypeLabel {
   font-size: 0.58rem;
-  color: #1E293B;
+  color: var(--color-heading);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-weight: 600;
@@ -852,7 +856,7 @@
 
 /* ===== MOVEMENT FORM ===== */
 .movFormCard {
-  background: white;
+  background: var(--color-surface-alt);
   border: 2px solid #4F46E5;
   border-radius: 8px;
   padding: 1.15rem 1.25rem;
@@ -870,7 +874,7 @@
   font-size: 0.9rem;
   font-weight: 700;
   margin-bottom: 0.85rem;
-  color: #0F172A;
+  color: var(--color-heading);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -903,7 +907,7 @@
   background: #F8FAFC;
   border: 1.5px solid #CBD5E1;
   border-radius: 6px;
-  color: #0F172A;
+  color: var(--color-heading);
   font-size: 0.8rem;
   font-weight: 500;
   outline: none;
@@ -914,7 +918,7 @@
 .movInput:focus {
   border-color: #4F46E5;
   box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.08);
-  background: white;
+  background: var(--color-surface-alt);
 }
 
 .movInput:disabled {
@@ -927,7 +931,7 @@
   background: #F8FAFC;
   border: 1.5px solid #CBD5E1;
   border-radius: 6px;
-  color: #0F172A;
+  color: var(--color-heading);
   font-size: 0.8rem;
   font-weight: 500;
   outline: none;
@@ -940,7 +944,7 @@
 .movTextarea:focus {
   border-color: #4F46E5;
   box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.08);
-  background: white;
+  background: var(--color-surface-alt);
 }
 
 .movFormFooter {
@@ -966,8 +970,8 @@
   padding: 0.28rem 0.6rem;
   border: 1.5px solid #CBD5E1;
   border-radius: 6px;
-  background: white;
-  color: #1E293B;
+  background: var(--color-surface-alt);
+  color: var(--color-heading);
   font-size: 0.68rem;
   font-weight: 600;
   cursor: pointer;
@@ -999,8 +1003,8 @@
   padding: 0.55rem 1.05rem;
   border: 1.5px solid #CBD5E1;
   border-radius: 7px;
-  background: white;
-  color: #1E293B;
+  background: var(--color-surface-alt);
+  color: var(--color-heading);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -1028,7 +1032,7 @@
   left: 0;
   right: 0;
   z-index: 50;
-  background: white;
+  background: var(--color-surface-alt);
   border: 1.5px solid #CBD5E1;
   border-radius: 7px;
   max-height: 200px;
@@ -1042,14 +1046,14 @@
   display: flex;
   flex-direction: column;
   gap: 1px;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid var(--color-border);
   transition: background 0.1s;
 }
 
 .dropItem:last-child { border-bottom: none; }
-.dropItem:hover { background: #EEF2FF; }
+.dropItem:hover { background: var(--color-surface); }
 
-.dropName { font-size: 0.78rem; font-weight: 600; color: #0F172A; }
+.dropName { font-size: 0.78rem; font-weight: 600; color: var(--color-heading); }
 .dropSku { font-size: 0.65rem; color: #475569; }
 
 .selectedProduct {
@@ -1098,7 +1102,7 @@
 }
 
 .expandedRow:hover td {
-  background: #EEF2FF !important;
+  background: var(--color-surface) !important;
 }
 
 .expandedRow:last-child td {
@@ -1127,7 +1131,7 @@
 }
 
 .reportSummaryCard {
-  background: white;
+  background: var(--color-surface-alt);
   border: 1.5px solid #CBD5E1;
   border-radius: 7px;
   padding: 0.85rem;
@@ -1150,14 +1154,14 @@
 
 .reportSumLabel {
   font-size: 0.62rem;
-  color: #1E293B;
+  color: var(--color-heading);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-weight: 600;
 }
 
 .reportBreakdown {
-  background: white;
+  background: var(--color-surface-alt);
   border: 1.5px solid #CBD5E1;
   border-radius: 7px;
   padding: 0.85rem 1rem;
@@ -1168,7 +1172,7 @@
   font-size: 0.78rem;
   font-weight: 700;
   margin-bottom: 0.7rem;
-  color: #0F172A;
+  color: var(--color-heading);
 }
 
 .breakdownItem {
@@ -1183,7 +1187,7 @@
 .breakdownLabel {
   width: 100px;
   font-size: 0.72rem;
-  color: #0F172A;
+  color: var(--color-heading);
   font-weight: 600;
   text-align: right;
 }
@@ -1191,7 +1195,7 @@
 .breakdownBar {
   flex: 1;
   height: 8px;
-  background: #E2E8F0;
+  background: var(--color-border);
   border-radius: 99px;
   overflow: hidden;
   border: 1px solid #CBD5E1;
@@ -1207,7 +1211,7 @@
 .breakdownCount {
   width: 68px;
   font-size: 0.68rem;
-  color: #1E293B;
+  color: var(--color-heading);
   text-align: right;
   font-weight: 600;
 }
@@ -1231,7 +1235,7 @@
 @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
 
 .modal {
-  background: white;
+  background: var(--color-surface-alt);
   border: 1px solid #CBD5E1;
   border-radius: 10px;
   width: 100%;
@@ -1242,7 +1246,7 @@
 }
 
 .modalLg {
-  background: white;
+  background: var(--color-surface-alt);
   border: 1px solid #CBD5E1;
   border-radius: 10px;
   width: 100%;
@@ -1276,7 +1280,7 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  color: #0F172A;
+  color: var(--color-heading);
 }
 
 .modalCount {
@@ -1300,10 +1304,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: white;
+  background: var(--color-surface-alt);
   border: 1px solid #CBD5E1;
   border-radius: 6px;
-  color: #1E293B;
+  color: var(--color-heading);
   cursor: pointer;
   font-size: 1rem;
   transition: all 0.1s;
@@ -1354,10 +1358,10 @@
   border-radius: 7px;
   border: 1.5px solid #CBD5E1;
   font-size: 0.73rem;
-  color: #1E293B;
+  color: var(--color-heading);
 }
 
-.typeModalInfo strong { color: #0F172A; font-weight: 700; }
+.typeModalInfo strong { color: var(--color-heading); font-weight: 700; }
 
 /* Detail modal */
 .detailGrid {
@@ -1371,7 +1375,7 @@
   flex-direction: column;
   gap: 0.1rem;
   padding: 0.5rem 0;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .detailLabel {
@@ -1384,7 +1388,7 @@
 
 .detailValue {
   font-size: 0.82rem;
-  color: #0F172A;
+  color: var(--color-heading);
   font-weight: 550;
   display: flex;
   align-items: center;
@@ -1403,7 +1407,7 @@
   background: #F8FAFC;
   border: 1.5px dashed #CBD5E1;
   border-radius: 7px;
-  color: #1E293B;
+  color: var(--color-heading);
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
@@ -1435,12 +1439,12 @@
   font-size: 0.78rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
-  color: #0F172A;
+  color: var(--color-heading);
 }
 
 .importGuideSubtitle {
   font-size: 0.7rem;
-  color: #1E293B;
+  color: var(--color-heading);
   margin-bottom: 0.7rem;
   line-height: 1.45;
 }
@@ -1454,7 +1458,7 @@
 .importGuideTable th {
   text-align: left;
   padding: 0.38rem 0.5rem;
-  background: #E2E8F0;
+  background: var(--color-border);
   border-bottom: 2px solid #CBD5E1;
   font-weight: 700;
   color: #475569;
@@ -1462,8 +1466,8 @@
 
 .importGuideTable td {
   padding: 0.38rem 0.5rem;
-  border-bottom: 1px solid #E2E8F0;
-  color: #0F172A;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-heading);
 }
 
 .importGuideTable tr:last-child td { border-bottom: none; }
@@ -1477,7 +1481,7 @@
 }
 
 .importGuideBadgeReq { background: #FEE2E2; color: #991B1B; }
-.importGuideBadgeOpt { background: #EDE9FE; color: #4F46E5; }
+.importGuideBadgeOpt { background: var(--color-surface); color: #4F46E5; }
 
 .importGuideAlt {
   font-size: 0.58rem;
@@ -1518,7 +1522,7 @@
 }
 
 .mappingSection { margin-top: 1.25rem; }
-.mappingSection h4 { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.7rem; color: #0F172A; }
+.mappingSection h4 { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.7rem; color: var(--color-heading); }
 .mappingGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 .mappingItem { display: flex; align-items: center; gap: 0.5rem; }
 
@@ -1526,7 +1530,7 @@
   width: 125px;
   font-size: 0.7rem;
   font-weight: 600;
-  color: #1E293B;
+  color: var(--color-heading);
   text-align: right;
   flex-shrink: 0;
 }
@@ -1537,7 +1541,7 @@
   background: #F8FAFC;
   border: 1.5px solid #CBD5E1;
   border-radius: 6px;
-  color: #0F172A;
+  color: var(--color-heading);
   font-size: 0.73rem;
   outline: none;
   transition: all 0.12s;
@@ -1549,7 +1553,7 @@
 }
 
 .previewSection { margin-top: 1rem; }
-.previewSection h4 { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.5rem; color: #0F172A; }
+.previewSection h4 { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--color-heading); }
 .previewTableWrap { overflow-x: auto; border: 1.5px solid #CBD5E1; border-radius: 7px; }
 
 .previewTable { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
@@ -1566,9 +1570,9 @@
 
 .previewTable td {
   padding: 0.35rem 0.55rem;
-  border-top: 1px solid #E2E8F0;
+  border-top: 1px solid var(--color-border);
   white-space: nowrap;
-  color: #0F172A;
+  color: var(--color-heading);
 }
 
 .importResult {

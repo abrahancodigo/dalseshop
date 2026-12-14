@@ -434,12 +434,17 @@ function HeroSection({ config }) {
     <>
     <section
       className={styles.hero}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Destacados"
       style={{ minHeight: `${config.height || 500}px`, perspective: "1200px" }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
+      onFocus={() => { if (timeoutRef.current) clearInterval(timeoutRef.current); }}
+      onBlur={handleMouseLeave}
     >
       <div className={styles.coverflowContainer}>
         {slides.map((slide, index) => (
@@ -491,7 +496,7 @@ function HeroSection({ config }) {
           </button>
           
           {/* Slide counter like in the screenshot */}
-          <div className={styles.heroCounter}>
+          <div className={styles.heroCounter} aria-live="polite" aria-label="Diapositiva">
             {current + 1} / {slides.length}
           </div>
         </>
@@ -505,6 +510,7 @@ function HeroSection({ config }) {
               className={`${styles.heroThumb} ${index === current ? styles.heroThumbActive : ""}`}
               onClick={() => goTo(index, index > current ? "next" : "prev")}
               aria-label={`Slide ${index + 1}`}
+              aria-current={index === current ? "true" : undefined}
             >
               <img src={slide.image} alt="" className={styles.heroThumbImg} />
             </button>

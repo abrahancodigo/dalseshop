@@ -81,6 +81,7 @@
   width: 36px;
   height: 36px;
   border-radius: 8px;
+  background: rgba(0, 0, 0, 0.1);
   background: color-mix(in srgb, var(--color-footer-text) 20%, transparent);
   display: flex;
   align-items: center;
