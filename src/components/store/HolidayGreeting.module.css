@@ -33,6 +33,9 @@
   overflow-y: auto;
   width: min(94vw, 470px);
   max-height: 94vh;
+  /* dvh = viewport height dinámico: en móviles resta las barras del
+     navegador (los navegadores que no lo soportan ignoran la línea). */
+  max-height: 94dvh;
   padding: 22px 22px 20px;
   text-align: center;
   border-radius: 24px;
@@ -334,6 +337,104 @@
 .cta:focus-visible {
   outline: 3px solid #F6D365;
   outline-offset: 3px;
+}
+
+/* ---------- Móvil: versión compacta ---------- */
+
+@media (max-width: 480px) {
+  .backdrop {
+    padding: 10px;
+  }
+
+  .card {
+    width: min(96vw, 470px);
+    padding: 16px 14px 14px;
+    border-radius: 20px;
+  }
+
+  .logo {
+    max-width: min(180px, 60%);
+    max-height: 46px;
+    margin-bottom: 6px;
+  }
+
+  .logoFallback {
+    font-size: 1.3rem;
+    margin: 4px auto 6px;
+  }
+
+  .from {
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+  }
+
+  .tree {
+    width: 96px;
+    height: 72px;
+    margin: 4px auto 8px;
+  }
+
+  .treeStar {
+    top: -7px;
+    font-size: 15px;
+  }
+
+  .tier1 { top: 8px;  width: 44px; height: 26px; }
+  .tier2 { top: 26px; width: 66px; height: 27px; }
+  .tier3 { top: 45px; width: 90px; height: 27px; }
+
+  .treeTrunk {
+    width: 11px;
+    height: 8px;
+  }
+
+  .treeLight {
+    width: 5px;
+    height: 5px;
+    box-shadow:
+      0 0 5px var(--light, #FFD54F),
+      0 0 10px var(--light, #FFD54F);
+  }
+
+  .treeSide {
+    font-size: 13px;
+  }
+
+  .treeGlow {
+    width: 100px;
+    height: 10px;
+    bottom: -4px;
+  }
+
+  .title {
+    font-size: 1.45rem;
+  }
+
+  .subtitle {
+    font-size: 0.62rem;
+    letter-spacing: 3px;
+  }
+
+  .year {
+    font-size: 2.2rem;
+  }
+
+  .message {
+    max-width: 32ch;
+    margin: 6px auto 10px;
+    font-size: 0.78rem;
+  }
+
+  .countdownRow {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .cta {
+    padding: 9px 22px;
+    font-size: 0.85rem;
+  }
 }
 
 /* ---------- Keyframes ---------- */
