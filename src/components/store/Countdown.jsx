@@ -11,13 +11,13 @@ import styles from "./Countdown.module.css";
 
 const TZ = "America/El_Salvador";
 
-function nowInTZ() {
+export function nowInTZ() {
   return new Date(new Date().toLocaleString("en-US", { timeZone: TZ }));
 }
 
 /* Fecha objetivo (medianoque inicia ese día); si ya pasó este año,
    apunta al mismo día del próximo año. */
-function targetDate(month, day, hour = 0, minute = 0) {
+export function targetDate(month, day, hour = 0, minute = 0) {
   const now = nowInTZ();
   let target = new Date(now.getFullYear(), month - 1, day, hour, minute, 0, 0);
   if (target <= now) {
