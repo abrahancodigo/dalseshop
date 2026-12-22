@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { HiOutlineXMark } from "react-icons/hi2";
 import { useStore } from "@/context/StoreContext";
 import { useBackToClose } from "@/hooks/useBackToClose";
 import { lockScroll, unlockScroll } from "@/lib/scrollLock";
@@ -151,6 +152,16 @@ export default function HolidayGreeting() {
         aria-labelledby="holiday-greeting-title"
         onClick={(event) => event.stopPropagation()}
       >
+        {/* X para cerrar el saludo */}
+        <button
+          type="button"
+          className={styles.closeBtn}
+          onClick={handleClose}
+          aria-label="Cerrar saludo navideño"
+        >
+          <HiOutlineXMark size={20} />
+        </button>
+
         {/* Copos que caen dentro de la tarjeta */}
         <div className={styles.snowfall} aria-hidden="true">
           {CARD_SNOW.map((f, i) => (
