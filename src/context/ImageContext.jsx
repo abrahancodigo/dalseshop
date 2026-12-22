@@ -1,26 +1,22 @@
 "use client";
 
-import { createContext, useContext, useState, useCallback, useMemo, useEffect } from "react";
+import { createContext, useContext, useState, useCallback, useMemo } from "react";
 
 const ImageContext = createContext(null);
 
 export function ImageProvider({ children }) {
   const [imageSrc, setImageSrc] = useState(null);
 
-  useEffect(() => {
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, []);
-  
+  // El bloqueo de scroll lo gestiona cada overlay de forma centralizada con
+  // `lockScroll`/`unlockScroll` (@/lib/scrollLock), NO desde el contexto: si
+  // el contexto tocara body.style.overflow directamente, un overlay podía
+  // desbloquear el scroll mientras otro seguía abierto.
   const openImage = useCallback((src) => {
     setImageSrc(src);
-    document.body.style.overflow = "hidden";
   }, []);
-  
+
   const closeImage = useCallback(() => {
     setImageSrc(null);
-    document.body.style.overflow = "";
   }, []);
 
   const value = useMemo(() => ({ imageSrc, openImage, closeImage }), [imageSrc, openImage, closeImage]);

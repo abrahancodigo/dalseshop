@@ -62,3 +62,4 @@ vite-blog*.log
 
 # claude
 .claude/
+firebase-sa.json

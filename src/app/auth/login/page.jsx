@@ -38,6 +38,12 @@ export default function LoginPage() {
     }
   }, [authError]);
 
+  // Sin MobileTabBar en login → quitar padding-bottom del body
+  useEffect(() => {
+    document.body.setAttribute('data-no-tabbar', '');
+    return () => document.body.removeAttribute('data-no-tabbar');
+  }, []);
+
   const resetForm = () => {
     setError("");
     setUsername("");

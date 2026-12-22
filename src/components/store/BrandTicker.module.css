@@ -4,14 +4,19 @@
   scrollbar-width: none;
   cursor: grab;
   padding: 0.75rem 0;
+  -moz-user-select: none;
+  -webkit-user-select: none;
   user-select: none;
   -webkit-user-select: none;
-  background: #fff;
+  background: var(--color-surface-alt);
   width: 100%;
 }
 
 .ticker::-webkit-scrollbar {
   display: none;
+}
+.ticker {
+  scrollbar-width: none;
 }
 
 .ticker.dragging {

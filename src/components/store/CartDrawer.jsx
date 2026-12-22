@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useBackToClose } from "@/hooks/useBackToClose";
 import { useCart } from "@/context/CartContext";
 import { useStore } from "@/context/StoreContext";
 import { formatPrice } from "@/lib/format";
+import { lockScroll, unlockScroll } from "@/lib/scrollLock";
 import { Link } from "react-router-dom";
 import {
   HiOutlineXMark,
@@ -32,10 +34,17 @@ export default function CartDrawer() {
   const [shouldRender, setShouldRender] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
 
+  useBackToClose(isOpen, () => setIsOpen(false));
+
   useEffect(() => {
     if (isOpen) {
       setShouldRender(true);
       setIsClosing(false);
+      // Bloquear el scroll del documento mientras el drawer está abierto.
+      lockScroll();
+      return () => {
+        unlockScroll();
+      };
     } else if (shouldRender) {
       setIsClosing(true);
       const timer = setTimeout(() => {
@@ -44,7 +53,7 @@ export default function CartDrawer() {
       }, 300);
       return () => clearTimeout(timer);
     }
-  }, [isOpen, shouldRender]);
+  }, [isOpen]);
 
   if (!shouldRender) return null;
 
@@ -157,7 +166,7 @@ export default function CartDrawer() {
                 className={styles.checkoutBtn}
                 onClick={() => setIsOpen(false)}
               >
-                Proceder al Checkout
+                Ir al pago
               </Link>
             </div>
           </>
