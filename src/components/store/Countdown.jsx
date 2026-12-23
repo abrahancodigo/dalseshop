@@ -126,12 +126,12 @@ export function Countdown({
 }
 
 export default function Countdowns() {
-  const now = nowInTZ();
-  const esNocheBuena = now.getMonth() === 11 && now.getDate() === 24;
-
-  const nocheBuena = esNocheBuena ? null : targetDate(12, 24, 0, 0);
-  /* Medianoche que abre el 1 de enero = cierre del 31 de diciembre. */
-  const anioNuevo = targetDate(1, 1, 0, 0);
+  /* Puntos de cuenta regresiva (hora de El Salvador): las 11:59 pm
+     del 24 de dic (Noche Buena) y las 11:59 pm del 31 de dic
+     (Año Nuevo). Si la fecha ya pasó, targetDate avanza al próximo
+     año automáticamente. */
+  const nocheBuena = targetDate(12, 24, 23, 59);
+  const anioNuevo = targetDate(12, 31, 23, 59);
 
   return (
     <section
@@ -167,8 +167,6 @@ export default function Countdowns() {
           emoji="🎄"
           accent="red"
           target={nocheBuena}
-          today={esNocheBuena}
-          todayMsg="¡Hoy es Noche Buena! 🎄"
           finishedMsg="¡Feliz Noche Buena! 🎄"
           message="Que el Niño Dios nazca en nuestros corazones y los llene de amor y paz."
         />
@@ -177,7 +175,6 @@ export default function Countdowns() {
           emoji="🎆"
           accent="gold"
           target={anioNuevo}
-          today={false}
           finishedMsg="¡Feliz Año Nuevo! 🎉"
           message="Les deseamos un año nuevo lleno de bendiciones y felicidad."
         />

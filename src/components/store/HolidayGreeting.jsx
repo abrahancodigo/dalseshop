@@ -6,7 +6,7 @@ import { HiOutlineXMark } from "react-icons/hi2";
 import { useStore } from "@/context/StoreContext";
 import { useBackToClose } from "@/hooks/useBackToClose";
 import { lockScroll, unlockScroll } from "@/lib/scrollLock";
-import { Countdown, nowInTZ, targetDate } from "./Countdown";
+import { Countdown, targetDate } from "./Countdown";
 import styles from "./HolidayGreeting.module.css";
 
 /* ============================================================
@@ -129,13 +129,12 @@ export default function HolidayGreeting() {
 
   if (!visible || isAdminArea) return null;
 
-  /* Misma lógica que el footer: zona horaria El Salvador, Noche
-     Buena (24 dic) y Año Nuevo (1 ene). targetDate/nowInTZ son
-     compartidos con Countdown.jsx — una sola fuente de verdad. */
-  const now = nowInTZ();
-  const esNocheBuena = now.getMonth() === 11 && now.getDate() === 24;
-  const nocheBuena = esNocheBuena ? null : targetDate(12, 24, 0, 0);
-  const anioNuevo = targetDate(1, 1, 0, 0);
+  /* Misma lógica que el footer: zona horaria El Salvador. Los puntos
+     de cuenta regresiva son las 11:59 pm del 24 de dic (Noche Buena)
+     y las 11:59 pm del 31 de dic (Año Nuevo). targetDate es
+     compartida con Countdown.jsx — una sola fuente de verdad. */
+  const nocheBuena = targetDate(12, 24, 23, 59);
+  const anioNuevo = targetDate(12, 31, 23, 59);
 
   const storeName = settings?.name || "DalseShop";
   const initials = storeName.replace(/[^\p{L}\p{N}]/gu, "").substring(0, 2).toUpperCase() || "DS";
@@ -244,8 +243,6 @@ export default function HolidayGreeting() {
             emoji="🎄"
             accent="red"
             target={nocheBuena}
-            today={esNocheBuena}
-            todayMsg="¡Hoy es Noche Buena! 🎄"
             finishedMsg="¡Feliz Noche Buena! 🎄"
           />
           <Countdown
@@ -253,7 +250,6 @@ export default function HolidayGreeting() {
             emoji="🎆"
             accent="gold"
             target={anioNuevo}
-            today={false}
             finishedMsg="¡Feliz Año Nuevo! 🎉"
           />
         </div>
