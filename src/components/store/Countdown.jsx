@@ -52,10 +52,7 @@ export function Countdown({
   emoji,
   accent = "red",
   target,
-  today = false,
-  todayMsg,
   message,
-  finishedMsg,
 }) {
   const [timeLeft, setTimeLeft] = useState(() =>
     target ? target - nowInTZ() : 0
@@ -75,7 +72,6 @@ export function Countdown({
   const finished = !target || timeLeft <= 0;
 
   const parts = useMemo(() => {
-    if (finished) return null;
     const days = Math.floor(timeLeft / 86400000);
     const hours = Math.floor((timeLeft % 86400000) / 3600000);
     const minutes = Math.floor((timeLeft % 3600000) / 60000);
@@ -100,27 +96,23 @@ export function Countdown({
         <span className={styles.label}>{label}</span>
       </div>
 
-      {finished ? (
-        <p className={styles.doneMsg}>{today ? todayMsg : finishedMsg}</p>
-      ) : (
-        <>
-          <div className={styles.digits} role="timer" aria-live="off">
-            {parts.map((p, i) => (
-              <Fragment key={p.key}>
-                {i > 0 && <span className={styles.sep} aria-hidden="true">:</span>}
-                <div className={styles.unit}>
-                  {/* key = valor: remonta el chip al cambiar → animación pop */}
-                  <span key={p.value} className={styles.chip}>
-                    {p.value}
-                  </span>
-                  <span className={styles.unitLabel}>{p.label}</span>
-                </div>
-              </Fragment>
-            ))}
-          </div>
-          {message && <p className={styles.msg}>{message}</p>}
-        </>
-      )}
+      {/* Al llegar a cero el timer se detiene y los dígitos se quedan
+          en 00:00:00:00 (la tarjeta se atenúa con cardDone). */}
+      <div className={styles.digits} role="timer" aria-live="off">
+        {parts.map((p, i) => (
+          <Fragment key={p.key}>
+            {i > 0 && <span className={styles.sep} aria-hidden="true">:</span>}
+            <div className={styles.unit}>
+              {/* key = valor: remonta el chip al cambiar → animación pop */}
+              <span key={p.value} className={styles.chip}>
+                {p.value}
+              </span>
+              <span className={styles.unitLabel}>{p.label}</span>
+            </div>
+          </Fragment>
+        ))}
+      </div>
+      {message && <p className={styles.msg}>{message}</p>}
     </div>
   );
 }
@@ -167,7 +159,6 @@ export default function Countdowns() {
           emoji="🎄"
           accent="red"
           target={nocheBuena}
-          finishedMsg="¡Feliz Noche Buena! 🎄"
           message="Que el Niño Dios nazca en nuestros corazones y los llene de amor y paz."
         />
         <Countdown
@@ -175,7 +166,6 @@ export default function Countdowns() {
           emoji="🎆"
           accent="gold"
           target={anioNuevo}
-          finishedMsg="¡Feliz Año Nuevo! 🎉"
           message="Les deseamos un año nuevo lleno de bendiciones y felicidad."
         />
       </div>

@@ -243,14 +243,12 @@ export default function HolidayGreeting() {
             emoji="🎄"
             accent="red"
             target={nocheBuena}
-            finishedMsg="¡Feliz Noche Buena! 🎄"
           />
           <Countdown
             label="Año Nuevo"
             emoji="🎆"
             accent="gold"
             target={anioNuevo}
-            finishedMsg="¡Feliz Año Nuevo! 🎉"
           />
         </div>
 

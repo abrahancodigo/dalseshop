@@ -203,19 +203,6 @@
   text-align: center;
 }
 
-.doneMsg {
-  margin: 0.25rem 0 0;
-  font-size: 0.95rem;
-  font-weight: 800;
-  text-align: center;
-  animation: celebrate 1.2s ease-in-out infinite;
-}
-
-@keyframes celebrate {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
-}
-
 /* ---- Móvil ---- */
 @media (max-width: 480px) {
   .section {
@@ -245,8 +232,7 @@
   .flake,
   .emoji,
   .sep,
-  .chip,
-  .doneMsg {
+  .chip {
     animation: none;
   }
 }
