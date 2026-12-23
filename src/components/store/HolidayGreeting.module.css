@@ -27,6 +27,15 @@
   animation: hgFadeOut 0.35s ease forwards;
 }
 
+/* Fin de temporada: cuando la cuenta del 31 llega a 0:00, el pop-up
+   completo se atenúa al 50%. Se usa filter (no opacity) porque las
+   animaciones de entrada (.backdrop/.card con fill "both") fijarían
+   la opacidad y pisarían esta regla. */
+.dimmed {
+  filter: opacity(0.5);
+  transition: filter 0.8s ease;
+}
+
 .card {
   position: relative;
   overflow-x: hidden;

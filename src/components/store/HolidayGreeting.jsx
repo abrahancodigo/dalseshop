@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { HiOutlineXMark } from "react-icons/hi2";
 import { useStore } from "@/context/StoreContext";
 import { useBackToClose } from "@/hooks/useBackToClose";
 import { lockScroll, unlockScroll } from "@/lib/scrollLock";
-import { Countdown, targetDate } from "./Countdown";
+import { Countdown, nowInTZ, targetDate } from "./Countdown";
 import styles from "./HolidayGreeting.module.css";
 
 /* ============================================================
@@ -127,21 +127,36 @@ export default function HolidayGreeting() {
     return () => window.removeEventListener("keydown", onKey);
   }, [visible, handleClose]);
 
-  if (!visible || isAdminArea) return null;
-
   /* Misma lógica que el footer: zona horaria El Salvador. Los puntos
      de cuenta regresiva son las 11:59 pm del 24 de dic (Noche Buena)
      y las 11:59 pm del 31 de dic (Año Nuevo). targetDate es
-     compartida con Countdown.jsx — una sola fuente de verdad. */
-  const nocheBuena = targetDate(12, 24, 23, 59);
-  const anioNuevo = targetDate(12, 31, 23, 59);
+     compartida con Countdown.jsx — una sola fuente de verdad.
+     useMemo: el objetivo no cambia durante la vida del pop-up.
+     (Ojo: los hooks van ANTES del early-return de abajo.) */
+  const nocheBuena = useMemo(() => targetDate(12, 24, 23, 59), []);
+  const anioNuevo = useMemo(() => targetDate(12, 31, 23, 59), []);
+
+  /* Cuando la cuenta del 31 llega a 0:00, el pop-up COMPLETO se
+     atenúa al 50% (clase .dimmed en el backdrop). */
+  const [seasonOver, setSeasonOver] = useState(() => nowInTZ() >= anioNuevo);
+  useEffect(() => {
+    if (seasonOver) return undefined;
+    const timer = setInterval(() => {
+      if (nowInTZ() >= anioNuevo) setSeasonOver(true);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [seasonOver, anioNuevo]);
+
+  if (!visible || isAdminArea) return null;
 
   const storeName = settings?.name || "DalseShop";
   const initials = storeName.replace(/[^\p{L}\p{N}]/gu, "").substring(0, 2).toUpperCase() || "DS";
 
   return (
     <div
-      className={`${styles.backdrop} ${closing ? styles.backdropClosing : ""}`}
+      className={`${styles.backdrop} ${closing ? styles.backdropClosing : ""} ${
+        seasonOver ? styles.dimmed : ""
+      }`}
       onClick={handleClose}
     >
       <div
@@ -243,12 +258,14 @@ export default function HolidayGreeting() {
             emoji="🎄"
             accent="red"
             target={nocheBuena}
+            dimWhenFinished={false}
           />
           <Countdown
             label="Año Nuevo"
             emoji="🎆"
             accent="gold"
             target={anioNuevo}
+            dimWhenFinished={false}
           />
         </div>
 

@@ -43,6 +43,10 @@ export function Countdown({
   accent = "red",
   target,
   message,
+  /* true (default, usado por el footer): la tarjeta se atenúa al
+     agotarse. El pop-up navideño pasa false porque él atenúa el
+     completo cuando la cuenta del 31 llega a cero. */
+  dimWhenFinished = true,
 }) {
   const [timeLeft, setTimeLeft] = useState(() =>
     target ? target - nowInTZ() : 0
@@ -78,7 +82,7 @@ export function Countdown({
   return (
     <div
       className={`${styles.card} ${styles[`card_${accent}`]} ${
-        finished ? styles.cardDone : ""
+        finished && dimWhenFinished ? styles.cardDone : ""
       }`}
     >
       <div className={styles.cardTop}>
