@@ -15,23 +15,13 @@ export function nowInTZ() {
   return new Date(new Date().toLocaleString("en-US", { timeZone: TZ }));
 }
 
-/* Fecha objetivo (medianoque inicia ese día); si ya pasó este año,
-   apunta al mismo día del próximo año. */
+/* Fecha del evento en el año en curso. NO avanza al próximo año:
+   al pasar la fecha, la cuenta se queda en 00:00:00:00 (tarjeta
+   atenuada al 50%). Con el cambio de año calendario, el objetivo
+   pasa a ser automáticamente el evento del nuevo año. */
 export function targetDate(month, day, hour = 0, minute = 0) {
   const now = nowInTZ();
-  let target = new Date(now.getFullYear(), month - 1, day, hour, minute, 0, 0);
-  if (target <= now) {
-    target = new Date(
-      now.getFullYear() + 1,
-      month - 1,
-      day,
-      hour,
-      minute,
-      0,
-      0
-    );
-  }
-  return target;
+  return new Date(now.getFullYear(), month - 1, day, hour, minute, 0, 0);
 }
 
 /* Copos fijos (no aleatorios) para que no "bailen" entre renders. */
@@ -120,8 +110,9 @@ export function Countdown({
 export default function Countdowns() {
   /* Puntos de cuenta regresiva (hora de El Salvador): las 11:59 pm
      del 24 de dic (Noche Buena) y las 11:59 pm del 31 de dic
-     (Año Nuevo). Si la fecha ya pasó, targetDate avanza al próximo
-     año automáticamente. */
+     (Año Nuevo). Al pasar la fecha, la cuenta se queda en
+     00:00:00:00 con la tarjeta atenuada; el próximo año apunta al
+     evento del nuevo año. */
   const nocheBuena = targetDate(12, 24, 23, 59);
   const anioNuevo = targetDate(12, 31, 23, 59);
 
